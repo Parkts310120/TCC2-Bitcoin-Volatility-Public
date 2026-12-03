@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tcc2-bitcoin-volatility"
+version = "0.1.0"
+description = "MVP acadêmico para modelagem da volatilidade do Bitcoin com LSTM/GRU e sentimento"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "requests>=2.31",
+  "scikit-learn>=1.4",
+  "torch>=2.2",
+  "matplotlib>=3.8",
+  "scipy>=1.11",
+  "arch>=7.0",
+  "psutil>=6.0",
+]
+
+[project.optional-dependencies]
+finbert = ["transformers>=4.44", "safetensors>=0.4"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+tcc2-run = "tcc2.pipeline:main"
+tcc2-finbert = "tcc2.finbert:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
